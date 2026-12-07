@@ -11,7 +11,7 @@ Tested on Jellyfin **12.4.0**, at desktop width (1440 px) and phone width (375 p
 3. Paste this one line into **Custom CSS code**:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/FlyingAgent/jellyfin-marquee-theme@main/theme/marquee.css");
+   @import url("https://cdn.jsdelivr.net/gh/joost-groen/jellyfin-marquee-theme@main/theme/marquee.css");
    ```
 
    It picks up updates to this repo automatically (the CDN can take up to 12 hours to refresh). To stay on a fixed version, paste the whole of [`theme/marquee.css`](theme/marquee.css) instead.
