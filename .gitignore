@@ -1,0 +1,5 @@
+dev/config/
+dev/cache/
+dev/media/
+dev/.env
+.DS_Store

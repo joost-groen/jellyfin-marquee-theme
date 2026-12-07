@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Marquee — a clean streaming theme for Jellyfin 12.x web
+   Paste into: Dashboard › Branding › Custom CSS code, then Save
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap");
+
+:root {
+  --mq-accent: #9D7BFF;           /* change this one colour to re-tint the theme */
+  --mq-bg: #0A0B0E;
+  --mq-surface: #14161B;
+  --mq-surface-2: #1C1F26;
+  --mq-text: #F2F3F5;
+  --mq-muted: #9CA1AB;
+  --mq-line: rgba(255, 255, 255, 0.08);
+  --mq-glass: rgba(255, 255, 255, 0.10);
+  --mq-glass-hi: rgba(255, 255, 255, 0.18);
+  --mq-radius: 12px;
+  --mq-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mq-display: "Inter Tight", "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html, body, .backgroundContainer, .dialog, .formDialog, .MuiPaper-root.MuiDrawer-paper {
+  background-color: var(--mq-bg);
+}
+.backgroundContainer.withBackdrop { background-color: rgba(10, 11, 14, 0.86); }
+body, button, input, select, textarea, .MuiTypography-root, .MuiButton-root, .MuiTab-root, .MuiInputBase-root {
+  font-family: var(--mq-font) !important;
+}
+body { color: var(--mq-text); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--mq-accent); color: #0A0B0E; }
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.18) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+a { color: inherit; }
+
+/* ---------- Header (12.x app bar) ---------- */
+.MuiAppBar-root {
+  background: linear-gradient(180deg, rgba(10,11,14,0.92) 0%, rgba(10,11,14,0.55) 60%, rgba(10,11,14,0) 100%) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.MuiAppBar-root .MuiToolbar-root { min-height: 72px; gap: 8px; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root { flex: 1 1 auto; gap: 0 !important; align-items: center; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > * { margin: 0 !important; }
+
+/* logo + server name */
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:first-child {
+  margin-right: auto !important;
+  font-family: var(--mq-display) !important;
+  font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-transform: none;
+  background: none !important;
+}
+
+/* library links become one floating pill bar */
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:not(:first-child) {
+  height: 44px; padding: 0 18px; border-radius: 0 !important;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  color: #B9BDC6 !important; text-transform: none;
+  font-size: 15px; font-weight: 500; letter-spacing: 0; box-shadow: none;
+  position: relative;
+}
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:nth-child(2) { border-radius: 999px 0 0 999px !important; padding-left: 22px; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:last-child { border-radius: 0 999px 999px 0 !important; padding-right: 22px; margin-right: auto !important; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:nth-child(2):last-child { border-radius: 999px !important; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:not(:first-child) .MuiButton-startIcon { display: none; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:not(:first-child):hover { color: #fff !important; background: rgba(255,255,255,0.12); }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-colorPrimary { color: #fff !important; }
+.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-colorPrimary::before {
+  content: ""; position: absolute; inset: 4px; border-radius: 999px;
+  background: var(--mq-glass-hi); z-index: -1;
+}
+
+/* round icon buttons on the right */
+.MuiAppBar-root .MuiIconButton-root { width: 44px; height: 44px; margin: 0 2px; background: rgba(255,255,255,0.07); }
+.MuiAppBar-root .MuiIconButton-root:hover { background: var(--mq-glass-hi); }
+.MuiAppBar-root .MuiAvatar-root { width: 36px; height: 36px; background: var(--mq-accent); color: #0A0B0E; font-weight: 700; }
+
+/* legacy header (if "experimental layout" is switched off) */
+.skinHeader, .skinHeader-withBackground, .skinHeader-blurred {
+  background: linear-gradient(180deg, rgba(10,11,14,0.92) 0%, rgba(10,11,14,0) 100%) !important;
+  backdrop-filter: none !important; box-shadow: none !important;
+}
+.pageTitle { font-family: var(--mq-display); font-weight: 800; letter-spacing: -0.02em; }
+
+/* ---------- Tabs (library pages, home/favourites) ---------- */
+.emby-tabs-slider { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.07); }
+.emby-tab-button {
+  border-radius: 999px !important; padding: 10px 18px !important; color: #B9BDC6 !important;
+  font-size: 15px !important; font-weight: 500 !important; text-transform: none !important;
+}
+.emby-tab-button:hover { color: #fff !important; }
+.emby-tab-button-active, .emby-tab-button.emby-button-focusscale:focus { background: var(--mq-glass-hi) !important; color: #fff !important; }
+.emby-tab-button-active::after, .emby-tab-button-active .emby-button-foreground::after { display: none !important; }
+.MuiTabs-indicator { display: none; }
+.MuiTab-root { border-radius: 999px !important; text-transform: none !important; font-weight: 500 !important; min-height: 40px !important; }
+.MuiTab-root.Mui-selected { background: var(--mq-glass-hi); color: #fff !important; }
+
+/* ---------- Section rows ---------- */
+.sectionTitle, .sectionTitle-cards, h2.sectionTitle {
+  font-family: var(--mq-font); font-size: 22px !important; font-weight: 600 !important;
+  letter-spacing: -0.01em; color: var(--mq-text); margin-bottom: 0.4em !important;
+}
+.sectionTitleContainer .sectionTitleTextButton .material-icons,
+.sectionTitle-link .material-icons { color: var(--mq-muted); font-size: 22px; }
+.verticalSection { margin-bottom: 1.6em; }
+.homeSectionsContainer { padding-top: 1em; }
+.emby-scrollbuttons .emby-scrollbuttons-button {
+  width: 44px; height: 44px; border-radius: 999px; background: var(--mq-glass); backdrop-filter: blur(10px);
+}
+
+/* ---------- Cards ---------- */
+.cardScalable, .cardImageContainer, .cardContent, .cardPadder, .blurhash-canvas, .cardOverlayContainer, .cardImage {
+  border-radius: var(--mq-radius) !important;
+}
+.cardScalable { overflow: hidden; background: var(--mq-surface); transition: transform .22s ease, box-shadow .22s ease; }
+.cardBox { margin: 0.5em !important; }
+.card-hoverable:hover .cardScalable { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+.card:focus .cardScalable, .card:focus-visible .cardScalable,
+.card.show-focus:focus > .cardBox > .cardScalable {
+  transform: scale(1.06); box-shadow: 0 0 0 3px var(--mq-accent), 0 22px 50px rgba(0,0,0,0.55) !important;
+}
+.cardBox-focustransform { transition: transform .22s ease; }
+.card:focus .cardBox.visualCardBox, .card:focus .cardBox:not(.visualCardBox) .cardScalable { border: 0 !important; }
+
+/* card text: title strong, second line muted */
+.cardText { font-size: 14px; padding: 0.35em 0.2em 0 !important; color: var(--mq-muted); }
+.cardText-first { color: #E6E8EC; font-weight: 500; }
+.cardFooter { padding-top: 0.2em; }
+.cardOverlayContainer { background: rgba(10,11,14,0.45); }
+.cardOverlayButton { border-radius: 999px; background: var(--mq-glass-hi); }
+
+/* "My Media" library tiles: bold name on the art */
+.overflowBackdropCard .cardText, .overflowBackdropCard .cardFooter .cardText-first { font-weight: 600; }
+.cardImageContainer.coveredImage.cardContent .cardText-first { font-family: var(--mq-display); }
+
+/* progress, played + count badges */
+.itemProgressBar { height: 4px !important; background: rgba(255,255,255,0.2) !important; border-radius: 0; }
+.itemProgressBarForeground { background-color: var(--mq-accent) !important; }
+.playedIndicator, .countIndicator, .indicator {
+  background: var(--mq-accent) !important; color: #0A0B0E !important; font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.playedIndicator .material-icons, .countIndicator { color: #0A0B0E !important; }
+.cardIndicators { top: 0.6em !important; right: 0.6em !important; }
+.mediaSourceIndicator, .videoIndicator { background: rgba(10,11,14,0.75) !important; color: #fff; border-radius: 6px; }
+
+/* ---------- Detail page: full-bleed billboard ---------- */
+.itemBackdrop {
+  height: 78vh !important; min-height: 420px; max-height: 860px;
+  background-position: center 20% !important; background-size: cover !important;
+  position: relative;
+}
+.itemBackdrop[style*="url"]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10,11,14,0.94) 0%, rgba(10,11,14,0.55) 42%, rgba(10,11,14,0) 75%),
+    linear-gradient(0deg, var(--mq-bg) 0%, rgba(10,11,14,0) 45%);
+}
+/* with "Backdrops" on, the server paints the art behind the page: let it show at the top */
+body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+  background:
+    linear-gradient(90deg, rgba(10,11,14,0.92) 0%, rgba(10,11,14,0.5) 42%, rgba(10,11,14,0) 72%),
+    linear-gradient(180deg, rgba(10,11,14,0.35) 0%, rgba(10,11,14,0) 18vh, rgba(10,11,14,0.15) 40vh, rgba(10,11,14,0.85) 72vh, var(--mq-bg) 90vh) !important;
+}
+body:has(.itemDetailPage:not(.hide)) .backdropImage { filter: none !important; opacity: 1 !important; }
+/* below the billboard the page turns solid, so the fixed backdrop doesn't shine through rows */
+.detailPageSecondaryContainer { background: transparent !important; }
+.detailPageWrapperContainer { background: linear-gradient(180deg, rgba(10,11,14,0) 0, var(--mq-bg) 140px) !important; }
+.layout-desktop .detailPagePrimaryContainer, .layout-tv .detailPagePrimaryContainer {
+  margin-top: -44vh !important; position: relative; z-index: 2;
+  display: flex !important; flex-direction: column; align-items: stretch;
+  padding-left: 3.3% !important; padding-right: 3.3% !important;
+}
+.layout-desktop .detailPagePrimaryContainer > .detailImageContainer,
+.layout-tv .detailPagePrimaryContainer > .detailImageContainer { display: none !important; }
+.detailRibbon {
+  background: transparent !important; box-shadow: none !important; height: auto !important;
+  padding: 0 !important; display: flex !important; flex-direction: column !important;
+  align-items: flex-start !important; gap: 18px; margin: 0 !important;
+}
+.layout-desktop .detailPagePrimaryContent, .layout-tv .detailPagePrimaryContent { padding-left: 0 !important; margin-left: 0 !important; }
+.detailPageSecondaryContainer { padding-left: 3.3% !important; }
+.detailLogo { left: 3.3% !important; top: auto !important; bottom: 52vh; width: 34vw !important; max-height: 22vh !important; background-position: left bottom !important; }
+.infoWrapper { padding: 0 !important; width: 100%; }
+.nameContainer .itemName, .itemName.infoText {
+  font-family: var(--mq-display) !important; font-weight: 800 !important;
+  font-size: clamp(40px, 6vw, 92px) !important; line-height: 0.94 !important;
+  letter-spacing: -0.035em; margin: 0 0 0.12em !important; text-align: left !important;
+}
+.nameContainer .parentName { font-family: var(--mq-display); font-weight: 700; color: #D7DAE0; font-size: 22px; }
+.itemName.originalTitle { font-size: 18px !important; font-weight: 500 !important; color: var(--mq-muted); font-family: var(--mq-font) !important; letter-spacing: 0; }
+.itemMiscInfo { font-size: 15px; color: #C9CCD3; gap: 6px; flex-wrap: wrap; }
+.itemMiscInfo .mediaInfoItem { margin-right: 0.9em; }
+.mediaInfoOfficialRating { border: 1px solid rgba(255,255,255,0.35) !important; border-radius: 4px; padding: 1px 7px !important; font-size: 12px; font-weight: 600; }
+.starRatingContainer .material-icons, .starIcon { color: #E9C46A !important; }
+.mediaInfoCriticRating { font-weight: 600; }
+
+/* action buttons: solid Play, glass squares for the rest */
+.mainDetailButtons { display: flex !important; gap: 12px; flex-wrap: wrap; margin: 6px 0 0 !important; justify-content: flex-start !important; }
+.detailButton {
+  margin: 0 !important; width: 52px; height: 52px; min-width: 52px; padding: 0 !important;
+  border-radius: 10px !important; background: var(--mq-glass-hi) !important; color: #fff !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.detailButton:hover, .detailButton:focus { background: rgba(255,255,255,0.28) !important; }
+.detailButton-content { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }
+.detailButton-icon { font-size: 22px !important; border: 0 !important; width: auto !important; height: auto !important; }
+.detailButton-text { display: none !important; }
+.btnPlay.detailButton, .btnResume.detailButton {
+  width: auto; padding: 0 26px 0 22px !important; background: #fff !important; color: #0A0B0E !important;
+}
+.btnPlay.detailButton:hover, .btnResume.detailButton:hover, .btnPlay.detailButton:focus, .btnResume.detailButton:focus { background: #E6E8EC !important; }
+.btnPlay.detailButton, .btnResume.detailButton { display: inline-flex !important; flex-direction: row !important; align-items: center; justify-content: center; gap: 8px; }
+.btnPlay.detailButton::after, .btnResume.detailButton::after {
+  content: attr(title); font-size: 16px; font-weight: 700; color: #0A0B0E; white-space: nowrap;
+}
+.ratingbutton-icon-withrating, .btnUserRating[data-isfavorite="true"] .material-icons { color: #FF6B8A !important; }
+.playstatebutton-icon-played, [data-played="true"] .material-icons.check, .btnPlaystate[data-played="true"] .material-icons { color: var(--mq-accent) !important; }
+.listItemImageButton { background: rgba(10,11,14,0.45) !important; backdrop-filter: blur(8px); opacity: 0; transition: opacity .15s; }
+.listItem:hover .listItemImageButton, .listItem:focus .listItemImageButton { opacity: 1; }
+
+.overview, .detail-clamp-text { font-size: 18px; line-height: 1.55; color: #C9CCD3; max-width: 640px; }
+.itemGenres, .itemDetailsGroup { font-size: 15px; color: var(--mq-muted); }
+.itemDetailsGroup .label { color: #7D828C; }
+.itemDetailsGroup .content a, .itemGenres a { color: #E6E8EC !important; }
+.detailSection { margin-top: 1.2em; }
+.detailVerticalSection { margin-top: 2em; }
+
+/* season + episode list rows */
+.listItem {
+  border-radius: var(--mq-radius); padding: 0.75em !important; margin: 0 0 4px !important;
+  transition: background .15s ease; border: 0 !important;
+}
+.listItem:hover, .listItem:focus { background: rgba(255,255,255,0.06) !important; }
+.listItemImage, .listItemImage-large { border-radius: 10px !important; overflow: hidden; }
+.listItemBodyText:first-child, .listItemBody .listItemBodyText:not(.secondary) { font-size: 17px; font-weight: 600; color: var(--mq-text); }
+.listItemBodyText.secondary, .listItem-overview { color: var(--mq-muted); font-size: 14px; line-height: 1.5; }
+.listItem .itemProgressBar { border-radius: 0 0 10px 10px; }
+.childrenItemsContainer .listItem-border { border-color: var(--mq-line) !important; }
+
+/* cast */
+.personCard .cardScalable, .personCard .cardImageContainer, .personCard .cardPadder, .personCard .blurhash-canvas { border-radius: 50% !important; }
+.personCard .cardText-first { font-weight: 600; color: var(--mq-text); }
+
+/* ---------- Buttons, inputs, dialogs ---------- */
+.raised, .button-submit, .emby-button.raised { border-radius: 10px !important; font-weight: 600; text-transform: none; }
+.button-submit, .emby-button.button-submit, .MuiButton-containedPrimary {
+  background: var(--mq-accent) !important; color: #0A0B0E !important;
+}
+.button-flat:hover { background: var(--mq-glass); }
+.MuiButton-root { border-radius: 10px !important; text-transform: none !important; }
+.MuiButton-textPrimary:not(.MuiAppBar-root *) { color: var(--mq-accent) !important; }
+.emby-input, .emby-select, .emby-textarea, .MuiOutlinedInput-root, .MuiFilledInput-root {
+  background: var(--mq-surface) !important; border: 1px solid var(--mq-line) !important; border-radius: 10px !important; color: var(--mq-text) !important;
+}
+.emby-input:focus, .emby-select:focus, .emby-textarea:focus { border-color: var(--mq-accent) !important; outline: 0; }
+.MuiOutlinedInput-notchedOutline { border: 0 !important; }
+.emby-checkbox:checked + span + .checkboxOutline, .emby-checkbox:checked + .checkboxLabel + .checkboxOutline { background: var(--mq-accent) !important; border-color: var(--mq-accent) !important; }
+.Mui-checked, .MuiSwitch-switchBase.Mui-checked { color: var(--mq-accent) !important; }
+.Mui-checked + .MuiSwitch-track { background: var(--mq-accent) !important; }
+.dialog, .actionSheet, .MuiDialog-paper, .MuiMenu-paper, .MuiPopover-paper {
+  background: rgba(20,22,27,0.96) !important; backdrop-filter: blur(24px); border-radius: 16px !important;
+  border: 1px solid var(--mq-line); box-shadow: 0 30px 80px rgba(0,0,0,0.6) !important;
+}
+.dialog.dialog-fullscreen { border-radius: 0 !important; border: 0; }
+.actionSheetMenuItem, .MuiMenuItem-root { border-radius: 10px; margin: 0 6px !important; }
+.actionSheetMenuItem:hover, .MuiMenuItem-root:hover { background: rgba(255,255,255,0.08) !important; }
+.actionsheetMenuItemIcon, .actionSheetItemAsideText { color: var(--mq-accent); }
+.toast { border-radius: 12px !important; background: var(--mq-surface-2) !important; }
+.paperList, .readOnlyContent { background: var(--mq-surface) !important; border-radius: var(--mq-radius); }
+
+/* sliders (player, volume, settings) */
+.mdl-slider-background-lower, .sliderBubble { background: var(--mq-accent) !important; }
+.mdl-slider-background-upper { background: rgba(255,255,255,0.22) !important; }
+.mdl-slider::-webkit-slider-thumb { background: #fff !important; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+.mdl-slider::-moz-range-thumb { background: #fff !important; }
+.mdl-slider-background-flex { border-radius: 999px; overflow: hidden; }
+.MuiSlider-root { color: var(--mq-accent) !important; }
+
+/* ---------- Player ---------- */
+.videoOsdBottom {
+  background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%) !important;
+  padding: 4em 2.5% 1.6em !important;
+}
+.osdHeader, .videoOsdHeader, .skinHeader.osdHeader {
+  background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%) !important;
+}
+.osdTitle, .osdHeader .pageTitle, .videoOsd-appBar .MuiTypography-root {
+  font-family: var(--mq-display); font-weight: 700; font-size: 22px !important; letter-spacing: -0.01em;
+}
+.osdTextContainer { font-variant-numeric: tabular-nums; font-size: 14px; color: #E6E8EC; }
+.videoOsdBottom .osdPositionSlider + .mdl-slider-background-flex-container .mdl-slider-background-flex { height: 6px; }
+.videoOsdBottom .buttons { gap: 4px; padding-top: 0.6em; }
+.videoOsdBottom .paper-icon-button-light,
+.osdHeader .paper-icon-button-light, .osdHeader .headerButton {
+  width: 48px; height: 48px; border-radius: 999px; transition: background .15s;
+}
+.videoOsdBottom .paper-icon-button-light:hover, .videoOsdBottom .paper-icon-button-light:focus,
+.osdHeader .paper-icon-button-light:hover { background: rgba(255,255,255,0.14) !important; }
+.videoOsdBottom .btnPause {
+  width: 56px; height: 56px; background: rgba(255,255,255,0.16) !important; backdrop-filter: blur(12px);
+}
+.videoOsdBottom .btnPause .material-icons { font-size: 32px; }
+.chapterThumbContainer, .sliderBubble { border-radius: 10px; overflow: hidden; }
+.skipIntro .emby-button, .skip-button, .btnSkipIntro {
+  border-radius: 10px !important; border: 1px solid rgba(255,255,255,0.4) !important;
+  background: rgba(0,0,0,0.35) !important; backdrop-filter: blur(12px); font-weight: 600; text-transform: none;
+}
+.upNextContainer { background: rgba(20,22,27,0.92) !important; border-radius: 16px; backdrop-filter: blur(20px); }
+.btnStartNow, .upNextDialog-start { background: #fff !important; color: #0A0B0E !important; border-radius: 10px !important; }
+
+/* now-playing bar (music) */
+.nowPlayingBar { background: rgba(14,15,19,0.92) !important; backdrop-filter: blur(20px); border-top: 1px solid var(--mq-line); }
+.nowPlayingImage { border-radius: 8px; }
+
+/* ---------- Login ---------- */
+#loginPage .padded-left.padded-right, .manualLoginForm { max-width: 420px; margin: 0 auto; }
+#loginPage .sectionTitle, #loginPage h1 { font-family: var(--mq-display); font-weight: 800; font-size: 34px !important; letter-spacing: -0.02em; text-align: center; }
+#loginPage .cardScalable { border-radius: 50% !important; }
+
+/* ---------- Phone widths ---------- */
+@media (max-width: 760px) {
+  .MuiAppBar-root .MuiToolbar-root { min-height: 60px; }
+  .itemBackdrop { height: 56vh !important; min-height: 320px; }
+  .layout-mobile .detailPagePrimaryContainer { margin-top: -22vh !important; position: relative; z-index: 2; }
+  .layout-mobile .detailRibbon { background: transparent !important; }
+  .layout-mobile .detailImageContainer { display: none !important; }
+  .nameContainer .itemName, .itemName.infoText { font-size: 42px !important; text-align: left !important; }
+  .layout-mobile .mainDetailButtons { justify-content: flex-start !important; gap: 8px; width: 100%; }
+  .layout-mobile .detailRibbon, .layout-mobile .detailPagePrimaryContent { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .layout-mobile .btnPlay.detailButton, .layout-mobile .btnResume.detailButton { flex: 1 1 100%; height: 50px; }
+  .layout-mobile .detailButton { width: 48px; height: 48px; min-width: 48px; }
+  .layout-mobile .infoWrapper, .layout-mobile .nameContainer, .layout-mobile .itemMiscInfo { text-align: left !important; justify-content: flex-start !important; }
+  .overview { font-size: 15px; }
+  .sectionTitle, .sectionTitle-cards, h2.sectionTitle { font-size: 18px !important; }
+  .cardBox { margin: 0.35em !important; }
+  .videoOsdBottom { padding: 3em 4% 1em !important; }
+}
